@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pricing Plans</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 2rem;
+        }
+
+        /* Toggle Button Group */
+        .toggle-container {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 0.25rem;
+            border-radius: 9999px;
+            margin-bottom: 3rem;
+        }
+
+        .toggle-btn {
+            border: none;
+            background: transparent;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 100px;
+            min-height: 44px;
+            transition: background 0.2s, color 0.2s;
+            color: var(--text-muted);
+        }
+
+        .toggle-btn.active {
+            background: var(--white);
+            color: var(--text);
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        }
+
+        .toggle-btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Grid Layout */
+        .pricing-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: 1fr;
+            align-items: center;
+        }
+
+        @media (min-width: 800px) {
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .card:hover {
+                transform: translateY(-6px);
+                box-shadow: var(--shadow-hover);
+            }
+        }
+
+        .card--popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        @media (max-width: 799px) {
+            .card--popular {
+                order: -1;
+                transform: scale(1);
+            }
+        }
+
+        .ribbon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 1rem;
+            color: var(--text-muted);
+        }
+
+        .price-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .price-label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2rem;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #10b981;
+            margin-right: 0.75rem;
+            font-weight: bold;
+        }
+
+        .cta-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            min-height: 44px;
+            transition: background 0.2s;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .card--popular .cta-btn {
+            background: var(--primary);
+        }
+
+        .overflow-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<section class="container">
+    <h2>Choose Your Plan</h2>
+    
+    <div class="toggle-container" role="group" aria-label="Billing frequency">
+        <button id="monthly-btn" class="toggle-btn active" aria-pressed="true">Monthly</button>
+        <button id="yearly-btn" class="toggle-btn" aria-pressed="false">Yearly</button>
+    </div>
+
+    <div class="pricing-grid">
+        <!-- Basic Plan -->
+        <article class="card">
+            <h3 class="plan-name">Basic</h3>
+            <div class="price-container">
+                <span class="price" data-monthly="$19" data-yearly="$190">$19</span>
+                <span class="price-label">per month</span>
+            </div>
+            <ul class="features">
+                <li>1 User Access</li>
+                <li>5GB Cloud Storage</li>
+                <li>Email Support</li>
+                <li>Community Access</li>
+            </ul>
+            <a href="#" class="cta-btn">Get Started</a>
+        </article>
+
+        <!-- Pro Plan (Popular) -->
+        <article class="card card--popular">
+            <span class="ribbon">Most Popular</span>
+            <h3 class="plan-name">Pro</h3>
+            <div class="price-container">
+                <span class="price" data-monthly="$49" data-yearly="$490">$49</span>
+                <span class="price-label">per month</span>
+            </div>
+            <ul class="features">
+                <li>5 User Access</li>
+                <li>50GB Cloud Storage</li>
+                <li>Priority Support</li>
+                <li>Advanced Analytics</li>
+            </ul>
+            <a href="#" class="cta-btn">Start Free Trial</a>
+        </article>
+
+        <!-- Enterprise Plan -->
+        <article class="card">
+            <h3 class="plan-name">Enterprise</h3>
+            <div class="price-container">
+                <span class="price" data-monthly="$99" data-yearly="$990">$99</span>
+                <span class="price-label">per month</span>
+            </div>
+            <ul class="features">
+                <li>Unlimited Users</li>
+                <li>500GB Cloud Storage</li>
+                <li>24/7 Dedicated Support</li>
+                <li>Custom Integration</li>
+            </ul>
+            <a href="#" class="cta-btn">Contact Sales</a>
+        </article>
+    </div>
+</section>
+
+<script>
+    const monthlyBtn = document.getElementById('monthly-btn');
+    const yearlyBtn = document.getElementById('yearly-btn');
+    const prices = document.querySelectorAll('.price');
+    const labels = document.querySelectorAll('.price-label');
+
+    function updatePricing(isYearly) {
+        prices.forEach(price => {
+            price.textContent = isYearly ? price.getAttribute('data-yearly') : price.getAttribute('data-monthly');
+        });
+        
+        labels.forEach(label => {
+            label.textContent = isYearly ? 'per year' : 'per month';
+        });
+
+        monthlyBtn.classList.toggle('active', !isYearly);
+        monthlyBtn.setAttribute('aria-pressed', !isYearly);
+        
+        yearlyBtn.classList.toggle('active', isYearly);
+        yearlyBtn.setAttribute('aria-pressed', isYearly);
+    }
+
+    monthlyBtn.addEventListener('click', () => updatePricing(false));
+    yearlyBtn.addEventListener('click', () => updatePricing(true));
+</script>
+
+</body>
+</html>
